@@ -68,6 +68,10 @@ endif
 
 # Add this for Python
 #DIRS:=$(DIRS) Python
+PYTHON_EXISTS=$(shell which python)
+ifneq ($(GCC_EXISTS),)
+DIRS:=$(DIRS) Python
+endif
 
 UNAME:=$(shell uname)
 
