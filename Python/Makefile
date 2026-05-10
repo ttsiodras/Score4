@@ -1,15 +1,18 @@
-SCORE4PYPY:=score4-pypy
+SCORE4:=score4
 
-all:	${SCORE4PYPY}
+all:	${SCORE4}
 
 include ../Makefile.common
 
-test:	${SCORE4PYPY}
-	@echo -n 'Benchmarking imperative Python (Pypy) ...'
-	@BINARY=./${SCORE4PYPY} make -s speedtest
+test:	${SCORE4}
+	@echo -n 'Benchmarking imperative Python 3 ...'
+	@BINARY=./${SCORE4} make -s speedtest
 
-score4-pypy:	score4.py
-	python2 /opt/pypy-pypy-2346207d9946/pypy/translator/goal/translate.py --batch --output ${SCORE4PYPY} score4.py
+score4:	score4.py
+	@echo '#!/bin/sh' > ${SCORE4}
+	@echo 'python3 "$(CURDIR)/score4.py" "$$@"' >> ${SCORE4}
+	@chmod +x ${SCORE4}
 
 clean:
-	rm -f ${SCORE4PYPY} *.pyc
+	rm -f ${SCORE4} *.pyc
+	rm -rf __pycache__
